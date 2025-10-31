@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard - RentalHub{% endblock %}
+{% block content %}
+<h1 class="mb-3">Admin Dashboard</h1>
+<div class="row g-3">
+	<div class="col-md-4">
+		<div class="card text-bg-light">
+			<div class="card-body">
+				<h5 class="card-title">Equipment</h5>
+				<p class="card-text display-6">{{ equipment_count }}</p>
+			</div>
+		</div>
+	</div>
+	<div class="col-md-4">
+		<div class="card text-bg-light">
+			<div class="card-body">
+				<h5 class="card-title">Bookings</h5>
+				<p class="card-text display-6">{{ booking_count }}</p>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}

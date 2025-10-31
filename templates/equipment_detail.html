@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ equipment.name }} - RentalHub{% endblock %}
+{% block content %}
+<div class="row g-3">
+	<div class="col-md-6">
+		{% if equipment.image %}
+		<img class="img-fluid" src="{{ equipment.image.url }}" alt="{{ equipment.name }}">
+		{% endif %}
+	</div>
+	<div class="col-md-6">
+		<h1>{{ equipment.name }}</h1>
+		<p class="text-muted">{{ equipment.category.name }}</p>
+		<p>{{ equipment.description }}</p>
+		<p><strong>${{ equipment.rental_price_per_day }}</strong> per day</p>
+		{% if equipment.is_available %}
+		<span class="badge bg-success">Available</span>
+		{% else %}
+		<span class="badge bg-secondary">Unavailable</span>
+		{% endif %}
+	</div>
+</div>
+{% endblock %}

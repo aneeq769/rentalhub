@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}My Bookings - RentalHub{% endblock %}
+{% block content %}
+<h1 class="mb-3">My Bookings</h1>
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>ID</th>
+			<th>Equipment</th>
+			<th>Dates</th>
+			<th>Status</th>
+			<th>Total</th>
+		</tr>
+	</thead>
+	<tbody>
+	{% for b in page_obj.object_list %}
+		<tr>
+			<td>{{ b.id }}</td>
+			<td><a href="/equipment/{{ b.equipment.id }}/">{{ b.equipment.name }}</a></td>
+			<td>{{ b.start_date }} → {{ b.end_date }}</td>
+			<td>{{ b.status }}</td>
+			<td>${{ b.total_cost }}</td>
+		</tr>
+	{% empty %}
+		<tr><td colspan="5">No bookings yet.</td></tr>
+	{% endfor %}
+	</tbody>
+</table>
+<nav>
+	<ul class="pagination">
+		{% if page_obj.has_previous %}
+		<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+		{% endif %}
+		<li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+		{% if page_obj.has_next %}
+		<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+		{% endif %}
+	</ul>
+</nav>
+{% endblock %}

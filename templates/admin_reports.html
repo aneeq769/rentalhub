@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Reports - RentalHub{% endblock %}
+{% block content %}
+<h1 class="mb-4">Admin Reports</h1>
+<div class="row g-4 mb-4">
+	<div class="col-12">
+		<div class="card">
+			<div class="card-body">
+				<h5 class="card-title">Monthly Revenue (Last 12 Months)</h5>
+				<canvas id="revenueChart"></canvas>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="row g-4 mb-4">
+	<div class="col-md-6">
+		<div class="card">
+			<div class="card-body">
+				<h5 class="card-title">Top 5 Rented Equipment</h5>
+				<canvas id="equipmentChart"></canvas>
+			</div>
+		</div>
+	</div>
+	<div class="col-md-6">
+		<div class="card">
+			<div class="card-body">
+				<h5 class="card-title">Booking Count by Category</h5>
+				<canvas id="categoryChart"></canvas>
+			</div>
+		</div>
+	</div>
+</div>
+{{ monthly_revenue|json_script:"revenue-data" }}
+{{ top_equipment|json_script:"equipment-data" }}
+{{ category_breakdown|json_script:"category-data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script>
+	const revenueData = JSON.parse(document.getElementById('revenue-data').textContent);
+	const topEquipment = JSON.parse(document.getElementById('equipment-data').textContent);
+	const categoryBreakdown = JSON.parse(document.getElementById('category-data').textContent);
+
+	// Monthly Revenue Chart
+	new Chart(document.getElementById('revenueChart'), {
+		type: 'line',
+		data: {
+			labels: revenueData.map(d => d.month),
+			datasets: [{
+				label: 'Revenue ($)',
+				data: revenueData.map(d => d.revenue),
+				borderColor: 'rgb(75, 192, 192)',
+				tension: 0.1
+			}]
+		}
+	});
+
+	// Top Equipment Chart
+	new Chart(document.getElementById('equipmentChart'), {
+		type: 'bar',
+		data: {
+			labels: topEquipment.map(e => e.name),
+			datasets: [{
+				label: 'Booking Count',
+				data: topEquipment.map(e => e.booking_count),
+				backgroundColor: 'rgba(54, 162, 235, 0.5)'
+			}]
+		}
+	});
+
+	// Category Breakdown Chart
+	new Chart(document.getElementById('categoryChart'), {
+		type: 'doughnut',
+		data: {
+			labels: categoryBreakdown.map(c => c.name),
+			datasets: [{
+				label: 'Bookings',
+				data: categoryBreakdown.map(c => c.booking_count),
+				backgroundColor: [
+					'rgba(255, 99, 132, 0.5)',
+					'rgba(54, 162, 235, 0.5)',
+					'rgba(255, 206, 86, 0.5)',
+					'rgba(75, 192, 192, 0.5)',
+					'rgba(153, 102, 255, 0.5)',
+				]
+			}]
+		}
+	});
+</script>
+{% endblock %}
+
